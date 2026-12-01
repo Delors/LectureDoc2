@@ -81,6 +81,15 @@
                 clip-path: inset(var(--unroll-clip-path-inset-size, -1em));
             }
         }
+
+        &.unroll-left {
+            transition: clip-path 0.6s ease-out;
+            clip-path: inset(0 0 0 100%);
+
+            &.ld-revealed {
+                clip-path: inset(var(--unroll-clip-path-inset-size, -1em));
+            }
+        }
     }
 
     /* Adds a scale-up effect on an element on hover. */
