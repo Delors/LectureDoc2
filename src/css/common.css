@@ -176,7 +176,8 @@ blockquote {
 
         overflow: visible;
 
-        &::after {
+        &::after,
+        &::before {
             content: "”";
 
             position: absolute;
@@ -193,6 +194,12 @@ blockquote {
             font-weight: 600;
 
             color: var(--low-contrast-transparent-color);
+        }
+    }
+    @media (prefers-color-scheme: dark) {
+        blockquote.epigraph::after {
+            z-index: -1;
+            color: var(--meta-color);
         }
     }
 
