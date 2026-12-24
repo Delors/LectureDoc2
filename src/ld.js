@@ -1427,6 +1427,12 @@ async function tryDecryptExercise(password, solutionWrapper, solution) {
             password,
         );
 
+        // Decryption is asynchronous; an overlapping call (e.g., two "input"
+        // events in quick succession) may have revealed the solution already.
+        if (!solution.dataset.encrypted) {
+            return;
+        }
+
         // The first child is the input field!
         solutionWrapper.firstElementChild.remove(); //Child(passwordField);
         delete solution.dataset.encrypted;
